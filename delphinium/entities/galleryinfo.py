@@ -38,3 +38,4 @@ class Galleryinfo(HeliotropeEntity):
     related: list[int]
     scene_indexes: list[int]
     tags: list[Tag]
+    nhentaigalleryid: Optional[int] = None

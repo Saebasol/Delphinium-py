@@ -7,7 +7,7 @@ from delphinium.entities.file import File
 
 @pytest.mark.asyncio
 async def test_thumbnail_single(client: Delphinium):
-    thumbnail = await client.get_thumbnail(1, Size.SMALLSMALL)
+    thumbnail = await client.get_thumbnail(19504, Size.SMALLSMALL)
     assert thumbnail[0].url.startswith("https://")
     assert len(thumbnail) == 1
     assert isinstance(thumbnail[0].file, File)
@@ -15,7 +15,7 @@ async def test_thumbnail_single(client: Delphinium):
 
 @pytest.mark.asyncio
 async def test_thumbnail_multi(client: Delphinium):
-    thumbnail = await client.get_thumbnail(1, Size.SMALLSMALL, single=False)
+    thumbnail = await client.get_thumbnail(19504, Size.SMALLSMALL, single=False)
     assert len(thumbnail) >= 1
     assert all(image.url.startswith("https://") for image in thumbnail)
     assert isinstance(thumbnail[0].file, File)
@@ -23,7 +23,7 @@ async def test_thumbnail_multi(client: Delphinium):
 
 @pytest.mark.asyncio
 async def test_thumbnail_smallsmall_size(client: Delphinium):
-    thumbnail = await client.get_thumbnail(1, Size.SMALLSMALL)
+    thumbnail = await client.get_thumbnail(19504, Size.SMALLSMALL)
     assert thumbnail[0].url.startswith("https://")
     assert len(thumbnail) == 1
     assert Size.SMALLSMALL.value in thumbnail[0].url
@@ -32,7 +32,7 @@ async def test_thumbnail_smallsmall_size(client: Delphinium):
 
 @pytest.mark.asyncio
 async def test_thumbnail_small_size(client: Delphinium):
-    thumbnail = await client.get_thumbnail(1, Size.SMALL)
+    thumbnail = await client.get_thumbnail(19504, Size.SMALL)
     assert thumbnail[0].url.startswith("https://")
     assert len(thumbnail) == 1
     assert Size.SMALL.value in thumbnail[0].url
@@ -41,7 +41,7 @@ async def test_thumbnail_small_size(client: Delphinium):
 
 @pytest.mark.asyncio
 async def test_thumbnail_smallbig_size(client: Delphinium):
-    thumbnail = await client.get_thumbnail(1, Size.SMALLBIG)
+    thumbnail = await client.get_thumbnail(19504, Size.SMALLBIG)
     assert thumbnail[0].url.startswith("https://")
     assert len(thumbnail) == 1
     assert Size.SMALLBIG.value in thumbnail[0].url
@@ -50,7 +50,7 @@ async def test_thumbnail_smallbig_size(client: Delphinium):
 
 @pytest.mark.asyncio
 async def test_thumbnail_big_size(client: Delphinium):
-    thumbnail = await client.get_thumbnail(1, Size.BIG)
+    thumbnail = await client.get_thumbnail(19504, Size.BIG)
     assert thumbnail[0].url.startswith("https://")
     assert len(thumbnail) == 1
     assert Size.BIG.value in thumbnail[0].url
