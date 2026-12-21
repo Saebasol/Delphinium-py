@@ -1,4 +1,4 @@
-from typing import NotRequired, Optional, TypedDict
+from typing import Optional, TypedDict
 
 
 class BaseHeliotropeJSON(TypedDict): ...
@@ -52,7 +52,7 @@ class HeliotropeLanguagesJSON(BaseHeliotropeJSON):
 class HeliotropeGalleryinfoJSON(BaseHeliotropeJSON):
     galleryurl: str
     id: int
-    nhentaigalleryid: NotRequired[Optional[int]]
+    nhentaigalleryid: Optional[int]
     japanese_title: Optional[str]
     language_localname: str
     language_url: str
